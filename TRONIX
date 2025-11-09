@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title id="id_title">TRONIX - Relojes de Lujo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" id="id_meta_description" content="Relojes exclusivos para todos los estilos. Compra modelos de alta, media y baja gama TRONIX con envío y garantía. Más que un reloj: status, diseño y confianza.">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900|Lato:400,700&display=swap" rel="stylesheet">
+    <style>
+        /* Todo el CSS de antes, igual que las respuestas anteriores */
+        body { background: linear-gradient(135deg, #15110a 80%, #cfa753 100%); margin: 0; font-family: 'Lato', sans-serif; color: #eee; }
+        .banner-promo { display: none; position: fixed; top: 0; left: 0; width: 100vw; z-index: 9999; background: linear-gradient(90deg,#fe7c1e,#ffdd77 90%); color: #292426; font-size:1.28em; font-weight: bold; padding: 20px 0 16px 0; text-align: center; letter-spacing: 1.4px; box-shadow: 0 5px 22px #ffc43966; border-bottom: 4px solid #ffde99; animation: promoBlink .7s alternate infinite;}
+        @keyframes promoBlink { to { filter: brightness(1.09) drop-shadow(0 0 10px #ffc439b0); } }
+        .main-content { margin-top: 0; }
+        .top-badge { position: absolute; top: 14px; right: 26px; background: linear-gradient(105deg, #ffe485, #bd893d 90%); color: #463311; padding: 10px 24px 10px 24px; border-radius: 23px; font-family: 'Playfair Display', serif; font-size: 1.1em; font-weight: bold; box-shadow: 0 2px 10px #0007; border: 1.5px solid #e9c580; letter-spacing: 1.5px; animation: pulse 1.3s infinite alternate; }
+        @keyframes pulse { to {box-shadow: 0 8px 32px #ffe485a0;} }
+        #language-switcher { position:absolute;top:10px;left:10px;z-index:1000;}
+        #langSelect {padding:4px 9px;font-size:1em;border-radius:8px;}
+        header { background: #111004; padding: 38px 10px 16px 10px; box-shadow: 0 8px 36px #ad840852; text-align: center; position: relative; }
+        #id_brandTitle { font-family: 'Playfair Display', serif; font-size: 3.7em; margin: 0; color: #f4db9a; text-shadow: 2px 2px 16px #322e1a88; letter-spacing: 8px; }
+        nav { background: #221b11; display: flex; justify-content: center; gap: 36px; font-size: 1.13em; box-shadow: 0 2px 8px #0002; margin-bottom: 8px; }
+        nav a { color: #e4bf7f; text-decoration: none; padding: 18px 16px 14px 16px; transition: color .25s; }
+        nav a:hover { color: #ffe485; }
+        #id_sloganText { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.8em; margin: 24px 17px 4px 17px; color: #ffefa6; text-shadow: 1.5px 3px 14px #cfa75315; letter-spacing: 2px;}
+        #id_limitedOffer { background: #f6eab2; color: #744a19; text-align: center; font-size: 1.23em; font-weight:bold; margin: 18px auto 14px auto; padding: 13px 7px; max-width: 580px; border-radius: 14px; border: 2.2px solid #cfb96c; box-shadow: 0 6px 18px #cfb96c55; letter-spacing: 1.4px; animation: pulse2 1.5s infinite alternate;}
+        @keyframes pulse2 { to { box-shadow: 0 12px 28px #d7bc6e96; } }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.12em; color: #fed87d; text-align: left; margin: 70px 0 26px 7%; letter-spacing: 2px; }
+        .section-desc { color: #ffefad; font-size: 1.15em; margin: 0 0 28px 7%; line-height:1.5em; max-width: 680px; text-align:left; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px; margin-bottom: 38px; }
+        .gallery-item { background: #13110b; border: 2.8px solid #ffe599; border-radius: 21px; overflow: hidden; box-shadow: 0 8px 34px #f9dfa844; max-width: 400px; margin: 0 7px; transition: transform .21s, box-shadow .21s; display: flex; flex-direction: column; align-items: center; position: relative;}
+        .gallery-item:hover { transform: translateY(-13px) scale(1.035); box-shadow: 0 20px 70px #f4da949e; }
+        .seal {position: absolute;top: 16px;left: -14px;background: linear-gradient(95deg, #fff4b2 60%, #fde29a 98%);color: #af7b07;font-size: .98em;font-family: 'Playfair Display', serif;font-weight: bold;padding: 8px 31px 8px 14px;border-radius: 0 18px 18px 0;box-shadow: 0 2px 16px #cfb96c66;border: 1.9px solid #d8b85a;letter-spacing: 1.1px;z-index: 10;}
+        .gallery-item img { display: block; width: 100%; background: #e1e1e1; }
+        .caption { text-align: center; padding: 18px 13px 8px 13px; font-size: 1.13em; color: #f6eab2; background: #221b11; width: 100%; border-top: 1px solid #ffe48544; }
+        .benefits { text-align: left; color: #f7e7a1; padding: 7px 18px 8px 24px; font-size: 1.04em;}
+        .price-wrap {text-align: center;}
+        .price { color: #edc064; font-family: 'Playfair Display', serif; font-size: 1.25em; padding: 0 0 8px 0; text-align: center;}
+        .price-original { text-decoration: line-through; color: #f5c089; font-size: 0.92em; margin-right: 8px;}
+        .price-promo { color: #c95d18; font-weight: bold; font-size: 1.13em;}
+        .btns-wrapper { display: flex; gap: 7px; margin-bottom: 11px; justify-content: center;}
+        .paypal-btn, .crypto-btn { display:inline-block; border:none; border-radius:9px; font-weight: bold; font-size: 1.13em; margin-bottom: 7px; cursor:pointer; margin-top: 7px;}
+        .paypal-btn { background: #ffc439; color: #222; box-shadow: 0 2px 8px #0005; padding: 11px 36px;}
+        .paypal-btn:hover { background: #ffe485; }
+        .crypto-btn { background: #232735; color: #9ef; box-shadow: 0 2px 8px #0005; padding: 11px 19px; margin-left: 3px;}
+        .crypto-btn img { height: 1.1em; vertical-align: middle; margin-inline: 6px 2px;}
+        .crypto-btn:hover { background: #1de2c5; color: #222; }
+        .stock-alert { background: #ce2227; color: #fffadc; text-align:center; font-size:1.08em; font-weight: bold; letter-spacing:1px; margin:8px 10px 10px 10px; padding: 4px 9px; border-radius: 12px; display:inline-block; box-shadow:0 0 7px #0003;}
+        .trustbar { text-align:center; padding:24px 2px 18px 2px; color:#ffefa6; font-weight:bold; font-size:1.17em; background: #2c260f; border-bottom:2.5px solid #f6eab2; letter-spacing: 1.5px;}
+        .benefits-main { text-align: center; color: #ffe485; font-size: 1.08em; background: #221b11; padding: 14px 12px; margin: 38px 15% 16px 15%; border-radius: 12px; box-shadow:0 2px 18px #cfb96a2b;}
+        .testimonials-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; margin: 20px 0 45px 0;}
+        .testimonial { background: #251c0d; border-left: 6px solid #fed87d; max-width: 410px; min-width: 235px;
+            padding: 22px 24px 16px 22px; border-radius: 11px; box-shadow: 0 3px 24px #e9c58055;
+            color: #ffe8b0; margin: 6px 3px; font-size: 1.08em; position: relative;}
+        .t-stars { font-size: 1.2em; color: #ffd95c; font-weight: bold; margin-bottom: 11px; letter-spacing: 1.1px;}
+        .t-quote { font-style: italic; margin-bottom: 12px;}
+        .t-name { font-size: 1em; color: #e9bc59; font-weight: bold; margin-top: 6px;}
+        @media (max-width:900px) { .testimonials-container {flex-direction: column;align-items:center;} }
+        @media (max-width:950px) { .benefits-main,.section-title,.section-desc {margin-left:3%;margin-right:3%;} }
+        @media (max-width:750px) {
+            .section-title, .section-desc, .benefits-main {text-align:center; margin-left:0;}
+            .gallery { flex-direction: column; align-items: center; }
+        }
+        footer { text-align: center; padding: 30px 5px 14px 5px; color: #674c19; font-size:1.05em; background: #18130c; letter-spacing: 2px; border-top: 2.5px solid #ffc439;}
+    </style>
+</head>
+<body>
+    <div id="language-switcher">
+        <select id="langSelect">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    <div class="banner-promo" id="bannerPromo"
+         data-es="🎉 ¡PROMOCIÓN EXCLUSIVA! 25% DE DESCUENTO En TODOS los relojes este sábado y domingo de 18:00 a 00:00. Usa tu mejor oportunidad TRONIX."
+         data-en="🎉 EXCLUSIVE PROMO! 25% OFF on ALL watches this Saturday and Sunday from 18:00 to midnight. Your best TRONIX chance!">
+    </div>
+    <div class="main-content">
+    <header>
+        <div class="top-badge" id="id_badge">¡NUEVO! Edición limitada 2025</div>
+        <h1 id="id_brandTitle">TRONIX</h1>
+        <nav>
+            <a href="#" id="id_nav_inicio">Inicio</a>
+            <a href="#altagama" id="id_nav_alta">Alta Gama</a>
+            <a href="#mediagama" id="id_nav_media">Media Gama</a>
+            <a href="#bajagama" id="id_nav_baja">Baja Gama</a>
+            <a href="#contacto" id="id_nav_contacto">Contacto</a>
+        </nav>
+        <div class="slogan" id="id_sloganText">Relojes que son legado — <em>elige tu nivel, eleva tu tiempo</em></div>
+    </header>
+    <div class="limited-offer" id="id_limitedOffer">
+        El reloj es más que función: es elegancia, presencia y oportunidad. Descubre tu TRONIX perfecto.
+    </div>
+    <div class="trustbar" id="id_trustbar">
+        <span>Envío gratis · Garantía global · Pagos 100% seguros en criptomonedas o PayPal · Atención personalizada</span>
+    </div>
+    <div class="benefits-main" id="id_benefits_main">
+        <b>Ventajas exclusivas:</b> <br>
+        Ediciones limitadas | Garantía extendida | Certificado de autenticidad | Embalaje de lujo | Soporte postventa real
+    </div>
+    <!-- ALTA GAMA -->
+    <div class="section-title" id="altagama">Alta Gama</div>
+    <div class="section-desc">La experiencia definitiva: materiales preciosos, historia y exclusividad numerada. Para los auténticos líderes y coleccionistas que desean marcar diferencia.</div>
+    <div class="gallery">
+        <div class="gallery-item">
+            <div class="seal">Garantía 5 Años Premium</div>
+            <img src="tronix_reloj2.png" alt="Colección alta gama TRONIX">
+            <div class="caption">TRONIX Élite: <b>Edición exclusiva 2025 para coleccionistas y líderes.</b></div>
+            <div class="benefits">• Movimiento Suizo automático<br>• Cristal Zafiro/Oro 18K<br>• Certificado autenticidad numerado</div>
+            <div class="price-wrap">
+                <span class="price price-original" data-original="8500">8.500 €</span>
+                <span class="price price-promo" style="display:none;" data-discount="6375"></span>
+                <span class="price price-normal">8.500 €</span>
+            </div>
+            <div class="btns-wrapper">
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="joelmanalvarez@gmail.com">
+                    <input type="hidden" name="item_name" value="Colección Alta Gama TRONIX Élite">
+                    <input type="hidden" name="amount" value="8500">
+                    <input type="hidden" name="currency_code" value="EUR">
+                    <button type="submit" class="paypal-btn">Comprar ahora</button>
+                </form>
+                <form action="#" method="get" target="_blank">
+                    <button type="submit" class="crypto-btn">
+                        <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.svg" alt="BTC" /> Compra Crypto
+                    </button>
+                </form>
+            </div>
+            <div class="stock-alert">¡Exclusivo, unidad limitada!</div>
+        </div>
+    </div>
+    <!-- MEDIA GAMA -->
+    <div class="section-title" id="mediagama">Media Gama</div>
+    <div class="section-desc">Un equilibrio entre lujo y accesibilidad. Acabados premium y la promesa de un diseño atemporal.</div>
+    <div class="gallery">
+        <div class="gallery-item">
+            <div class="seal">Garantía 3 Años Premium</div>
+            <img src="tronix_reloj1.png" alt="Reloj media gama TRONIX">
+            <div class="caption">TRONIX Signature: <b>Lujo accesible, carácter sofisticado.</b></div>
+            <div class="benefits">• Cristal Zafiro<br>• Acero quirúrgico<br>• Hermeticidad profesional</div>
+            <div class="price-wrap">
+                <span class="price price-original" data-original="2900">2.900 €</span>
+                <span class="price price-promo" style="display:none;" data-discount="2175"></span>
+                <span class="price price-normal">2.900 €</span>
+            </div>
+            <div class="btns-wrapper">
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="joelmanalvarez@gmail.com">
+                    <input type="hidden" name="item_name" value="Reloj Media Gama TRONIX Signature">
+                    <input type="hidden" name="amount" value="2900">
+                    <input type="hidden" name="currency_code" value="EUR">
+                    <button type="submit" class="paypal-btn">Comprar ahora</button>
+                </form>
+                <form action="#" method="get" target="_blank">
+                    <button type="submit" class="crypto-btn">
+                        <img src="https://cryptologos.cc/logos/ethereum-eth-logo.svg" alt="ETH" /> Compra Crypto
+                    </button>
+                </form>
+            </div>
+            <div class="stock-alert">¡Edición limitada!</div>
+        </div>
+    </div>
+    <!-- BAJA GAMA -->
+    <div class="section-title" id="bajagama">Baja Gama</div>
+    <div class="section-desc">Diseño esencial y funcionalidad confiable, para quienes buscan su primer TRONIX o un regalo que deje huella.</div>
+    <div class="gallery">
+        <div class="gallery-item">
+            <div class="seal">Garantía 1 Año</div>
+            <img src="tronix_reloj3.png" alt="Reloj básico TRONIX">
+            <div class="caption">TRONIX Esencial: <b>Estilo, funcionalidad y confianza.</b></div>
+            <div class="benefits">• Movimiento cuarzo fiable<br>• Carcasa resistente<br>• Correa silicona hipoalergénica</div>
+            <div class="price-wrap">
+                <span class="price price-original" data-original="390">390 €</span>
+                <span class="price price-promo" style="display:none;" data-discount="293"></span>
+                <span class="price price-normal">390 €</span>
+            </div>
+            <div class="btns-wrapper">
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" value="joelmanalvarez@gmail.com">
+                    <input type="hidden" name="item_name" value="Reloj Básico TRONIX Esencial">
+                    <input type="hidden" name="amount" value="390">
+                    <input type="hidden" name="currency_code" value="EUR">
+                    <button type="submit" class="paypal-btn">Comprar ahora</button>
+                </form>
+                <form action="#" method="get" target="_blank">
+                    <button type="submit" class="crypto-btn">
+                        <img src="https://cryptologos.cc/logos/bitcoin-cash-bch-logo.svg" alt="BCH" /> Compra Crypto
+                    </button>
+                </form>
+            </div>
+            <div class="stock-alert">¡Precio de lanzamiento!</div>
+        </div>
+    </div>
+    <!-- TESTIMONIOS -->
+    <div class="section-title" id="testimonios">Testimonios de Clientes</div>
+    <div class="testimonials-container">
+        <div class="testimonial">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">“Recibí mi TRONIX Élite y superó todas mis expectativas. La atención personalizada y la garantía me dieron mucha tranquilidad, es un reloj impresionante.”</div>
+            <div class="t-name">— Luis M., Madrid (Alta Gama)</div>
+        </div>
+        <div class="testimonial">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">“Quería darme un capricho y el Signature fue perfecto: elegante, robusto y muy cómodo. ¡Recomiendo TRONIX a todos mis amigos y colegas!”</div>
+            <div class="t-name">— Paula S., Barcelona (Media Gama)</div>
+        </div>
+        <div class="testimonial">
+            <div class="t-stars">★★★★☆</div>
+            <div class="t-quote">“El modelo Esencial fue un regalo para mi padre y no podía estar más feliz. Excelente relación calidad-precio y el envío fue rapidísimo.”</div>
+            <div class="t-name">— Javier T., Valencia (Baja Gama)</div>
+        </div>
+    </div>
+    </div>
+    <footer id="contacto">
+        © 2025 TRONIX — Alta relojería, estilo para tu nivel.<br>
+        Envío global y garantía incluida.<br>
+        <a id="id_contacto_email" href="mailto:joelmanalvarez@gmail.com" style="color:#e4bf7f;text-decoration:underline;">Contáctanos: joelmanalvarez@gmail.com</a>
+    </footer>
+<script>
+const translations = {
+  es: {
+    id_brandTitle: "TRONIX",
+    id_nav_inicio: "Inicio",
+    id_nav_alta: "Alta Gama",
+    id_nav_media: "Media Gama",
+    id_nav_baja: "Baja Gama",
+    id_nav_contacto: "Contacto",
+    id_title: "TRONIX - Relojes de Lujo",
+    id_sloganText: "Relojes que son legado — <em>elige tu nivel, eleva tu tiempo</em>",
+    id_limitedOffer: "El reloj es más que función: es elegancia, presencia y oportunidad. Descubre tu TRONIX perfecto.",
+    id_trustbar: "<span>Envío gratis · Garantía global · Pagos 100% seguros en criptomonedas o PayPal · Atención personalizada</span>",
+    id_benefits_main: "<b>Ventajas exclusivas:</b> <br>Ediciones limitadas | Garantía extendida | Certificado de autenticidad | Embalaje de lujo | Soporte postventa real",
+    id_badge: "¡NUEVO! Edición limitada 2025",
+    id_contacto_email: "Contáctanos: joelmanalvarez@gmail.com",
+    id_meta_description: "Relojes exclusivos para todos los estilos. Compra modelos de alta, media y baja gama TRONIX con envío y garantía. Más que un reloj: status, diseño y confianza."
+  },
+  en: {
+    id_brandTitle: "TRONIX",
+    id_nav_inicio: "Home",
+    id_nav_alta: "High-end",
+    id_nav_media: "Mid-range",
+    id_nav_baja: "Entry-level",
+    id_nav_contacto: "Contact",
+    id_title: "TRONIX - Luxury Watches",
+    id_sloganText: "Watches that are legacy — <em>choose your tier, elevate your time</em>",
+    id_limitedOffer: "A watch is more than function: elegance, presence, and opportunity. Discover your perfect TRONIX.",
+    id_trustbar: "<span>Free shipping · Global warranty · 100% secure crypto or PayPal payments · Personalized service</span>",
+    id_benefits_main: "<b>Exclusive benefits:</b> <br>Limited editions | Extended warranty | Authenticated certificate | Luxury packaging | Post-sale support",
+    id_badge: "NEW! Limited Edition 2025",
+    id_contacto_email: "Contact us: joelmanalvarez@gmail.com",
+    id_meta_description: "Exclusive watches for every style. Shop TRONIX premium, mid and entry-level models. More than a watch: status, design, confidence."
+  }
+};
+function applyLanguage(lang) {
+  for(let key in translations[lang]){
+    let elem = document.getElementById(key);
+    if(elem) elem.innerHTML = translations[lang][key];
+    if(key === "id_title") document.title = translations[lang][key];
+    if(key === "id_meta_description") {
+        let meta = document.querySelector('meta[name=description]');
+        if(meta) meta.setAttribute('content', translations[lang][key]);
+    }
+  }
+  const banner = document.getElementById("bannerPromo");
+  if(banner && banner.dataset[lang])
+      banner.innerHTML = banner.dataset[lang];
+}
+document.getElementById('langSelect').addEventListener('change', function(){
+  let lang = this.value;
+  applyLanguage(lang);
+});
+function applyPromo() {
+  var show = false;
+  let now = new Date();
+  let day = now.getDay();
+  let hour = now.getHours();
+  if ((day === 6 || day === 0) && hour >= 18 && hour < 24) show = true;
+  document.getElementById('bannerPromo').style.display = show ? "block" : "none";
+  let wrapList = document.querySelectorAll('.price-wrap');
+  wrapList.forEach(function(wrap){
+      let priceNormal = wrap.querySelector('.price-normal');
+      let pricePromo = wrap.querySelector('.price-promo');
+      let priceOriginal = wrap.querySelector('.price-original');
+      if(show) {
+          let discount = parseInt(priceOriginal.getAttribute("data-original")) * 0.75;
+          pricePromo.textContent = discount.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+          pricePromo.style.display = 'inline';
+          priceNormal.style.display = 'none';
+          priceOriginal.style.display = 'inline';
+      } else {
+          pricePromo.style.display = 'none';
+          priceNormal.style.display = 'inline';
+          priceOriginal.style.display = 'none';
+      }
+  });
+}
+applyLanguage('es');
+applyPromo();
+setInterval(applyPromo, 60000);
+const navLang = (navigator.language || navigator.userLanguage || "es").slice(0,2);
+if(translations[navLang]) {
+  document.getElementById('langSelect').value = navLang;
+  applyLanguage(navLang);
+}
+</script>
+</body>
+</html>
